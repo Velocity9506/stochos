@@ -7,6 +7,7 @@
 //! [`snapshot`] is empty and coordinates are used unshifted (correct on X11).
 
 mod hyprland;
+mod mango;
 mod sway;
 
 /// A compositor-reported window rectangle, in absolute screen coordinates.
@@ -40,5 +41,6 @@ impl CompositorSnapshot {
 pub fn snapshot() -> CompositorSnapshot {
     hyprland::snapshot()
         .or_else(sway::snapshot)
+        .or_else(mango::snapshot)
         .unwrap_or_default()
 }
